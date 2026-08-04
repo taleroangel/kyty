@@ -1,4 +1,4 @@
----@type wefter.profile
+---@type kyty.profile
 return {
 	class = {
 		description = "Command to manipulate classes",
@@ -7,24 +7,24 @@ return {
 				description = "Create a new class",
 				exec = function()
 					-- Get class name
-					local class = wefter.io.input("Class name (in any casing, i.e. 'my class')")
+					local class = kyty.io.input("Class name (in any casing, i.e. 'my class')")
 
 					-- Get class description
-					local description = wefter.io.input("Class description")
+					local description = kyty.io.input("Class description")
 
 					-- Class name in different casing styles
-					local class_snake_case = wefter.txt.to_snake_case(class) -- my_class
-					local class_constant_case = wefter.txt.to_constant_case(class) -- MY_CLASS
-					local class_pascal_case = wefter.txt.to_pascal_case(class) -- MyClass
-					local class_camel_case = wefter.txt.to_camel_case(class) -- myClass
+					local class_snake_case = kyty.txt.to_snake_case(class) -- my_class
+					local class_constant_case = kyty.txt.to_constant_case(class) -- MY_CLASS
+					local class_pascal_case = kyty.txt.to_pascal_case(class) -- MyClass
+					local class_camel_case = kyty.txt.to_camel_case(class) -- myClass
 
 					-- Ask for member variables
 					local members = {}
-					local n_members = wefter.io.int("How many member variables to add?", 0)
+					local n_members = kyty.io.int("How many member variables to add?", 0)
 					for i = 1, n_members do
 						-- For every member as for its name and type
-						local member_name = wefter.io.input("Variable (" .. i .. ") name")
-						local member_type = wefter.io.select("Variable (" .. i .. ") type", {
+						local member_name = kyty.io.input("Variable (" .. i .. ") name")
+						local member_type = kyty.io.select("Variable (" .. i .. ") type", {
 							"char",
 							"short",
 							"int",
@@ -47,7 +47,7 @@ return {
 					local variable_name = class_camel_case
 
 					-- Ask for user confirmation
-					local continue = wefter.io.confirm(
+					local continue = kyty.io.confirm(
 						"Create a class `" .. class_name ..
 						"` at `" .. class_file ..
 						"` and heap variable `" .. variable_name ..
@@ -57,18 +57,18 @@ return {
 					end
 
 					-- Create .h file from template `templates/class.h`
-					wefter.template.create(class_file, "class.h", {
+					kyty.template.create(class_file, "class.h", {
 						header_guard = class_constant_case,
 						class_name = class_name,
 						class_description = description,
 						members = members
 					})
 
-					-- Include newly created .h file in main.c at `@wefter.embed:include`
-					wefter.template.embed_inline("main.c", "include", '#include "{{ file }}"', { file = class_file })
+					-- Include newly created .h file in main.c at `@kyty.embed:include`
+					kyty.template.embed_inline("main.c", "include", '#include "{{ file }}"', { file = class_file })
 
-					-- Create a heap variable for the newly created class in main.c at `@wefter.embed:malloc`
-					wefter.template.embed_inline(
+					-- Create a heap variable for the newly created class in main.c at `@kyty.embed:malloc`
+					kyty.template.embed_inline(
 						"main.c",
 						"malloc",
 						"struct {{ class_name }} * {{ var_name }} = (struct {{ class_name }} *)malloc(sizeof(struct {{ class_name }}));",
@@ -78,8 +78,8 @@ return {
 						}
 					)
 
-					-- Free heap memory for the variable created before at `@wefter.embed:free`
-					wefter.template.embed_inline(
+					-- Free heap memory for the variable created before at `@kyty.embed:free`
+					kyty.template.embed_inline(
 						"main.c",
 						"free",
 						"free(" .. variable_name .. ");",

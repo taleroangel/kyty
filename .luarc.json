@@ -1,4 +1,11 @@
 {
-    "workspace.library": ["./static/lua/wefter.d.lua"],
-    "diagnostics.globals": ["vim", "wefter", "WEFTER_VERSION", "WEFTER_PROJECT_ROOT"]
+    "workspace.library": [
+        "./static/lua/kyty.d.lua"
+    ],
+    "diagnostics.globals": [
+        "vim",
+        "kyty",
+        "KYTY_VERSION",
+        "KYTY_PROJECT_ROOT"
+    ]
 }

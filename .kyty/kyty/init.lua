@@ -1,15 +1,15 @@
----@type wefter.profile
+---@type kyty.profile
 return {
-	--- Commands related to the Wefter API
+	--- Commands related to the Kyty API
 	api = {
-		description = "Utilities for creating/listing functions in the Wefter api",
+		description = "Utilities for creating/listing functions in the Kyty api",
 		subcommand = {
 			--- Create a new API entry
 			create = {
 				description = "Create a new function within a module",
 				exec = function()
 					-- Read modules in API directory
-					local dir, err = wefter.fs.read_dir("src/engine/api");
+					local dir, err = kyty.fs.read_dir("src/engine/api");
 					if err then
 						error(err)
 					end
@@ -43,36 +43,36 @@ return {
 					end
 
 					-- Show all API modules in a list and let the user pick
-					local mod = wefter.io.select("Select a module", entries)
+					local mod = kyty.io.select("Select a module", entries)
 
 					-- Get function parameters as text from the user
-					local name = wefter.io.input("Name for the function")
-					local desc = wefter.io.input("Function description")
+					local name = kyty.io.input("Name for the function")
+					local desc = kyty.io.input("Function description")
 
 					-- Get return data	
 					local ret = {
-						description = wefter.io.input("Function return description"),
-						type = ptypes[wefter.io.select("Function return type", ptypes_options)]
+						description = kyty.io.input("Function return description"),
+						type = ptypes[kyty.io.select("Function return type", ptypes_options)]
 					}
 
 					-- Get function parameters
-					local n_params = wefter.io.int("Number of parameters", 0)
+					local n_params = kyty.io.int("Number of parameters", 0)
 					local params = {};
 					for i = 1, n_params do
 						-- Ask for parameter name
-						local pname = wefter.io.input("Parameter (" .. i .. ") name")
+						local pname = kyty.io.input("Parameter (" .. i .. ") name")
 						-- Ask for parameter type
-						local ptype = wefter.io.select("Parameter (" .. i .. ") type", ptypes_options)
+						local ptype = kyty.io.select("Parameter (" .. i .. ") type", ptypes_options)
 						-- Ask for parameter description
-						local pdesc = wefter.io.input("Parameter (" .. i .. ") description")
+						local pdesc = kyty.io.input("Parameter (" .. i .. ") description")
 						-- Insert into parameters table
 						table.insert(params, { name = pname, type = ptypes[ptype], description = pdesc })
 					end
 
 					-- Insert contents of template `templates/api/meta.lua`
-					-- into file `static/lua/wefter.d.lua`
-					-- at the insertion point `@wefter.embed:<mod>`
-					wefter.template.embed("static/lua/wefter.d.lua", mod, "api/meta.lua", {
+					-- into file `static/lua/kyty.d.lua`
+					-- at the insertion point `@kyty.embed:<mod>`
+					kyty.template.embed("static/lua/kyty.d.lua", mod, "api/meta.lua", {
 						module = mod,
 						description = desc,
 						name = name,
@@ -82,8 +82,8 @@ return {
 
 					-- Insert contents of template `templates/api/api.rs`
 					-- into file `src/engine/api/<mod>.rs`
-					-- at the insertion point `@wefter.embed:<mod>`
-					wefter.template.embed(
+					-- at the insertion point `@kyty.embed:<mod>`
+					kyty.template.embed(
 						"src/engine/api/" .. mod .. ".rs",
 						mod,
 						"api/api.rs",
@@ -100,7 +100,7 @@ return {
 				description = "List all API modules",
 				exec = function()
 					-- Read modules in API directory
-					local dir, err = wefter.fs.read_dir("src/engine/api");
+					local dir, err = kyty.fs.read_dir("src/engine/api");
 					if err then
 						error(err)
 					end
@@ -116,10 +116,10 @@ return {
 					end
 
 					-- Get API markdown template `emplates/api/list.md`
-					local template = wefter.template.get("api/list.md", { items = entries })
+					local template = kyty.template.get("api/list.md", { items = entries })
 
 					-- Render markdown to screen
-					wefter.io.markdown(template)
+					kyty.io.markdown(template)
 				end
 			}
 		},

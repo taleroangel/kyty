@@ -41,7 +41,7 @@ fn embed_rendered(srcpath: &PathBuf, lookup: &str, rendered: &str) -> Result<()>
     let read = io::BufReader::new(src);
 
     // Create handle to the dst (temp) file
-    let dstpath = srcpath.with_added_extension(".wefter");
+    let dstpath = srcpath.with_added_extension(".kyty");
     let dst = fs::File::create(&dstpath)?;
     let mut wrt = io::BufWriter::new(dst);
 

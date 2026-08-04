@@ -7,10 +7,10 @@ use crate::{
 use std::{fs, path::PathBuf};
 
 /// String for embedding into files
-const LUA_WEFTER_TEMPLATE_EMBEDDING_POINT: &str = "@wefter.embed";
+const LUA_KYTY_TEMPLATE_EMBEDDING_POINT: &str = "@kyty.embed";
 
 // Create a table for the 'template' submodule
-pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<WefterModuleTable<'_>> {
+pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<KytyModuleTable<'_>> {
     Ok(vec![
         ("get", {
             let profile = profile.clone();
@@ -18,7 +18,7 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                 let template = profile.build_template_path(template)?;
                 let params = serialize_table(lua, params)?;
 
-                log::debug!("[wefter.template.get] template {:?}", template);
+                log::debug!("[kyty.template.get] template {:?}", template);
                 let rendered = templates::render_file(template, params)?;
                 Ok(rendered)
             })?
@@ -31,7 +31,7 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                     let template = profile.build_template_path(template)?;
                     let params = serialize_table(lua, params)?;
                     log::debug!(
-                        "[wefter.template.create] Creating file {:?} with template file {:?}",
+                        "[kyty.template.create] Creating file {:?} with template file {:?}",
                         dst,
                         template
                     );
@@ -60,7 +60,7 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                 move |lua, (dst, template_str, params): (PathBuf, String, Table)| {
                     let params = serialize_table(lua, params)?;
                     log::debug!(
-                        "[wefter.template.create] Creating file {:?} with inline template",
+                        "[kyty.template.create] Creating file {:?} with inline template",
                         dst,
                     );
 
@@ -95,14 +95,14 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                 )| {
                     // Insertion point builder
                     let lookup = match ipoint {
-                        Some(e) => format!("{}:{}", LUA_WEFTER_TEMPLATE_EMBEDDING_POINT, e),
-                        None => format!("{}", LUA_WEFTER_TEMPLATE_EMBEDDING_POINT),
+                        Some(e) => format!("{}:{}", LUA_KYTY_TEMPLATE_EMBEDDING_POINT, e),
+                        None => format!("{}", LUA_KYTY_TEMPLATE_EMBEDDING_POINT),
                     };
                     let template = profile.build_template_path(template)?;
                     let params = serialize_table(lua, params)?;
 
                     log::debug!(
-                        "[wefter.template.embed] template file {:?} into {:?} at {:?}",
+                        "[kyty.template.embed] template file {:?} into {:?} at {:?}",
                         template,
                         dst,
                         lookup
@@ -130,13 +130,13 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                 )| {
                     // Insertion point builder
                     let lookup = match ipoint {
-                        Some(e) => format!("{}:{}", LUA_WEFTER_TEMPLATE_EMBEDDING_POINT, e),
-                        None => format!("{}", LUA_WEFTER_TEMPLATE_EMBEDDING_POINT),
+                        Some(e) => format!("{}:{}", LUA_KYTY_TEMPLATE_EMBEDDING_POINT, e),
+                        None => format!("{}", LUA_KYTY_TEMPLATE_EMBEDDING_POINT),
                     };
                     let params = serialize_table(lua, params)?;
 
                     log::debug!(
-                        "[wefter.template.embed] inline template into {:?} at {:?}",
+                        "[kyty.template.embed] inline template into {:?} at {:?}",
                         dst,
                         lookup
                     );
@@ -151,6 +151,6 @@ pub fn module(l: &Lua, profile: ResourceDir, history: HistoryRef) -> Result<Weft
                 },
             )?
         }),
-        /* @wefter.embed:template */
+        /* @kyty.embed:template */
     ])
 }

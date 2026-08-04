@@ -7,17 +7,17 @@ mod txt;
 use anyhow::Result;
 use mlua::{Function, IntoLua, Lua, LuaSerdeExt, Table, Value};
 
-/// Type of the Wefter api table
-pub type WefterModuleTable<'a> = Vec<(&'a str, Function)>;
+/// Type of the Kyty api table
+pub type KytyModuleTable<'a> = Vec<(&'a str, Function)>;
 
-/// Name for the Wefter api
-pub const LUA_WEFTER_TABLE_NAME: &str = "wefter";
+/// Name for the Kyty api
+pub const LUA_KYTY_TABLE_NAME: &str = "kyty";
 
-/// Wefter version as constant in lua scripts
-pub const LUA_WEFTER_VERSION: (&str, &str) = ("WEFTER_VERSION", env!("CARGO_PKG_VERSION"));
+/// Kyty version as constant in lua scripts
+pub const LUA_KYTY_VERSION: (&str, &str) = ("KYTY_VERSION", env!("CARGO_PKG_VERSION"));
 
 /// Name for a constant that contains the absolute path to the project root
-pub const LUA_WEFTER_PROJECT_ROOT: &str = "WEFTER_PROJECT_ROOT";
+pub const LUA_KYTY_PROJECT_ROOT: &str = "KYTY_PROJECT_ROOT";
 
 /* Re-export modules */
 pub use fs::module as fs_module;

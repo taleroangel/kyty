@@ -3,7 +3,7 @@ use crate::tui::TuiInterface;
 use std::rc::Rc;
 
 /// Create a table for the 'io' submodule
-pub fn module(l: &Lua, tui: Rc<TuiInterface>) -> Result<WefterModuleTable<'_>> {
+pub fn module(l: &Lua, tui: Rc<TuiInterface>) -> Result<KytyModuleTable<'_>> {
     Ok(vec![
         // Prompt user to input a string
         ("input", {
@@ -29,9 +29,7 @@ pub fn module(l: &Lua, tui: Rc<TuiInterface>) -> Result<WefterModuleTable<'_>> {
         // y/n prompt
         ("confirm", {
             let tui = tui.clone();
-            l.create_function(move |_, prompt: String| {
-                Ok(tui.confirm(&prompt))
-            })?
+            l.create_function(move |_, prompt: String| Ok(tui.confirm(&prompt)))?
         }),
         // render markdown
         ("markdown", {
@@ -52,6 +50,6 @@ pub fn module(l: &Lua, tui: Rc<TuiInterface>) -> Result<WefterModuleTable<'_>> {
                 Ok(())
             })?
         }),
-        /* @wefter.embed:io */
+        /* @kyty.embed:io */
     ])
 }

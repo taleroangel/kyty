@@ -2,7 +2,7 @@ use convert_case::{Case, Casing};
 
 use super::*;
 
-pub fn module(l: &Lua) -> Result<WefterModuleTable<'_>> {
+pub fn module(l: &Lua) -> Result<KytyModuleTable<'_>> {
     Ok(vec![
         ("to_snake_case", {
             l.create_function(move |_, str: String| Ok(str.to_case(Case::Snake)))?
@@ -31,6 +31,6 @@ pub fn module(l: &Lua) -> Result<WefterModuleTable<'_>> {
         ("to_cobol_case", {
             l.create_function(move |_, str: String| Ok(str.to_case(Case::Cobol)))?
         }),
-        /* @wefter.embed:txt */
+        /* @kyty.embed:txt */
     ])
 }

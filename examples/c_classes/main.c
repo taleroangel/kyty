@@ -1,12 +1,12 @@
 #include <stdlib.h>
 
-/* @wefter.embed:include */
+/* @kyty.embed:include */
 
 int main(void) {
 
-	/* @wefter.embed:malloc */
+	/* @kyty.embed:malloc */
 
-	/* @wefter.embed:free */
+	/* @kyty.embed:free */
 
 	return 0;
 }

@@ -1,21 +1,21 @@
-use crate::error::WefterErr;
+use crate::error::KytyErr;
 use anyhow::Result;
 use directories::ProjectDirs;
 use std::{env, fs, path::PathBuf};
 
 const APP_QUALIFIER: &str = "dev";
 const APP_ORGANIZATION: &str = "taleroangel";
-const APP_NAME: &str = "wefter";
+const APP_NAME: &str = "kyty";
 
 /// Directories configuration, contains paths to all the directories
-/// wefter requires to load templates
+/// kyty requires to load templates
 #[derive(Debug)]
 pub struct DirCfg {
     /// Project working directory
     pub root: PathBuf,
-    /// Directory for app configurations ($HOME/.config/wefter)
+    /// Directory for app configurations ($HOME/.config/kyty)
     pub cfg: PathBuf,
-    /// Directory for configurations & templates ($HOME/.local/share/wefter)
+    /// Directory for configurations & templates ($HOME/.local/share/kyty)
     pub data: PathBuf,
     /// Directory for (project) local data directory
     pub local: Option<PathBuf>,
@@ -26,7 +26,7 @@ impl DirCfg {
     pub fn new() -> Result<Self> {
         // Get project directories (OS-agnostic)
         let prjdir = ProjectDirs::from(APP_QUALIFIER, APP_ORGANIZATION, APP_NAME)
-            .ok_or(WefterErr::FilesystemError)?;
+            .ok_or(KytyErr::FilesystemError)?;
 
         Ok(Self {
             root: std::env::current_dir()?,
@@ -56,7 +56,7 @@ impl DirCfg {
     /// Update current working directory location
     pub fn update_working_dir(&mut self, newdir: PathBuf) -> Result<()> {
         if !newdir.is_dir() {
-            return Err(WefterErr::BadRootDirectory(newdir).into());
+            return Err(KytyErr::BadRootDirectory(newdir).into());
         }
 
         env::set_current_dir(&newdir)?;
@@ -67,7 +67,7 @@ impl DirCfg {
     /// Change the data directory
     pub fn update_data_dir(&mut self, newdir: PathBuf) -> Result<()> {
         if !newdir.is_dir() {
-            return Err(WefterErr::NoSuchResourceDirectory(newdir).into());
+            return Err(KytyErr::NoSuchResourceDirectory(newdir).into());
         }
 
         self.data = newdir;
@@ -93,6 +93,6 @@ impl DirCfg {
         }
 
         // Path doesn't exist
-        Err(WefterErr::NoSuchResourceDirectory(wd).into())
+        Err(KytyErr::NoSuchResourceDirectory(wd).into())
     }
 }

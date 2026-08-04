@@ -1,9 +1,9 @@
 use std::path::PathBuf;
 use thiserror::Error;
 
-/// Wefter-specific errors
+/// Kyty-specific errors
 #[derive(Debug, Error)]
-pub enum WefterErr {
+pub enum KytyErr {
     #[error("Cannot find system directories ($HOME/.config and $HOME/.local/share)")]
     FilesystemError,
 

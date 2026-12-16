@@ -1,7 +1,6 @@
 [package]
 name = "kyty"
-version = "0.2.5-beta"
-authors = ["taleroangel <angelgotalero@outlook.com>"]
+version = "0.3.0"
 edition = "2024"
 description = "Fully-customizable automation runtime using Lua"
 repository = "https://github.com/taleroangel/kyty"

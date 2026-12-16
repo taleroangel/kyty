@@ -21,7 +21,7 @@ Get up and running with **Kyty** in a few steps by creating a project-local prof
 Install Kyty directly from [crates.io](https://crates.io/crates/kyty):
 
 ```bash
-cargo install kyty --version 0.2.5-beta
+cargo install kyty
 ```
 
 Or install from source:
